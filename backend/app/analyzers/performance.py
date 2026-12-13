@@ -167,7 +167,49 @@ def analyze_performance(
             )
         )
 
-    # 5. Full Page Load Time (Headless Browser)
+    # 5. Full Page Load Time, TBT & Speed Index (Headless / Lighthouse Browser)
+    if browser.tested and browser.tbt_ms is not None:
+        tbt_ms = browser.tbt_ms
+        tbt_score = _log_normal_score(tbt_ms, p10=200.0, median=600.0)
+        status = 'Pass' if tbt_ms <= 200 else 'Warning' if tbt_ms <= 600 else 'Fail'
+        priority = 'Low' if status == 'Pass' else 'High' if status == 'Warning' else 'Critical'
+        findings.append(
+            AuditFinding(
+                id='perf_tbt',
+                title='Total Blocking Time (TBT)',
+                category='Performance',
+                status=status,
+                priority=priority,
+                summary=f'Main-thread Total Blocking Time measured at {tbt_ms:.0f} ms.',
+                measured_value=f'{tbt_ms:.0f} ms',
+                explanation='TBT accounts for 30% of Lighthouse Performance by measuring main-thread JavaScript blocking.',
+                recommendation=None if status == 'Pass' else 'Break up long JavaScript tasks, defer third-party scripts, and reduce main-thread hydration work.',
+                tier='free',
+                score=tbt_score,
+            )
+        )
+
+    if browser.tested and browser.speed_index_ms is not None:
+        si_ms = browser.speed_index_ms
+        si_score = _log_normal_score(si_ms, p10=1300.0, median=2300.0)
+        status = 'Pass' if si_ms <= 1300 else 'Warning' if si_ms <= 2300 else 'Fail'
+        priority = 'Low' if status == 'Pass' else 'Medium' if status == 'Warning' else 'High'
+        findings.append(
+            AuditFinding(
+                id='perf_speed_index',
+                title='Speed Index (SI)',
+                category='Performance',
+                status=status,
+                priority=priority,
+                summary=f'Visual above-the-fold Speed Index reached {si_ms:.0f} ms.',
+                measured_value=f'{si_ms:.0f} ms',
+                explanation='Speed Index measures how quickly visual contents populate above the fold.',
+                recommendation=None if status == 'Pass' else 'Eliminate render-blocking CSS/JS and prioritize visible hero rendering.',
+                tier='free',
+                score=si_score,
+            )
+        )
+
     if browser.tested and browser.load_time_ms is not None:
         load_ms = browser.load_time_ms
         load_score = _log_normal_score(load_ms, p10=3000.0, median=5500.0)

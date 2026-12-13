@@ -45,17 +45,44 @@ async def execute_audit_pipeline(
                 'message': 'Launching headless browser render pass & discovering internal pages...',
             },
         )
-        if settings.enable_headless_browser:
+        browser_pkg = BrowserAuditPackage(
+            telemetry=BrowserTelemetry(tested=False, error='Headless browser disabled in config.')
+        )
+
+        prefer_psi = (
+            settings.prefer_pagespeed_when_configured
+            and bool(settings.pagespeed_api_key.strip())
+            and settings.enable_pagespeed_fallback
+        )
+
+        if prefer_psi:
+            await repo.update_scan(
+                scan_id,
+                {
+                    'current_stage': 'crawling',
+                    'message': 'Fetching Lighthouse Core Web Vitals & telemetry via PageSpeed Insights...',
+                },
+            )
+            browser_pkg = await run_pagespeed_browser_audit(
+                normalized_url,
+                api_key=settings.pagespeed_api_key,
+                timeout_seconds=settings.pagespeed_timeout_seconds,
+            )
+
+        if not browser_pkg.telemetry.tested and settings.enable_headless_browser:
+            await repo.update_scan(
+                scan_id,
+                {
+                    'current_stage': 'crawling',
+                    'message': 'Launching headless browser render pass & discovering internal pages...',
+                },
+            )
             browser_pkg = await run_headless_browser_audit(
                 normalized_url,
                 timeout_ms=settings.browser_timeout_ms,
             )
-        else:
-            browser_pkg = BrowserAuditPackage(
-                telemetry=BrowserTelemetry(tested=False, error='Headless browser disabled in config.')
-            )
 
-        if not browser_pkg.telemetry.tested and settings.enable_pagespeed_fallback:
+        if not browser_pkg.telemetry.tested and settings.enable_pagespeed_fallback and not prefer_psi:
             await repo.update_scan(
                 scan_id,
                 {
@@ -129,7 +156,7 @@ async def execute_audit_pipeline(
         a11y_findings = analyze_accessibility(crawl, browser_telemetry, rendered_html=rendered_html)
 
         all_findings = seo_findings + perf_findings + sec_findings + a11y_findings
-        scores, summary = compute_scores_and_summary(all_findings)
+        scores, summary = compute_scores_and_summary(all_findings, browser=browser_telemetry)
 
         # Stage 6: Rule-Based Recommendations
         await repo.update_scan(

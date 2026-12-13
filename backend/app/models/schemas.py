@@ -81,12 +81,17 @@ class BrowserTelemetry(BaseModel):
     fcp_ms: Optional[float] = None
     lcp_ms: Optional[float] = None
     cls: Optional[float] = None
+    tbt_ms: Optional[float] = None
+    speed_index_ms: Optional[float] = None
     load_time_ms: Optional[float] = None
     dom_content_loaded_ms: Optional[float] = None
     total_requests: Optional[int] = None
     transfer_kb: Optional[float] = None
     console_errors: int = 0
     contrast_violations: Optional[int] = None
+    lighthouse_performance: Optional[float] = None
+    lighthouse_accessibility: Optional[float] = None
+    lighthouse_seo: Optional[float] = None
     error: Optional[str] = None
 
 

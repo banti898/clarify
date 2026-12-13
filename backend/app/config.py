@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     browser_timeout_ms: int = 22000
     enable_headless_browser: bool = True
     enable_pagespeed_fallback: bool = True
+    prefer_pagespeed_when_configured: bool = True
     pagespeed_api_key: str = ''
     pagespeed_timeout_seconds: float = 40.0
 

@@ -60,11 +60,21 @@ def parse_pagespeed_payload(data: Dict[str, Any]) -> BrowserAuditPackage:
     fcp = _audit_numeric(audits, 'first-contentful-paint')
     lcp = _audit_numeric(audits, 'largest-contentful-paint')
     cls_val = _audit_numeric(audits, 'cumulative-layout-shift')
+    tbt = _audit_numeric(audits, 'total-blocking-time')
+    speed_index = _audit_numeric(audits, 'speed-index')
     load_ms = (
         _audit_numeric(audits, 'interactive')
-        or _audit_numeric(audits, 'speed-index')
+        or speed_index
         or lcp
     )
+
+    categories = lh.get('categories') if isinstance(lh.get('categories'), dict) else {}
+
+    def _cat_score(cat_key: str) -> Optional[float]:
+        cat = categories.get(cat_key)
+        if isinstance(cat, dict) and isinstance(cat.get('score'), (int, float)):
+            return round(float(cat['score']) * 100.0, 1)
+        return None
 
     net_audit = audits.get('network-requests')
     net_items = (
@@ -95,11 +105,16 @@ def parse_pagespeed_payload(data: Dict[str, Any]) -> BrowserAuditPackage:
         fcp_ms=round(fcp, 1) if fcp is not None else None,
         lcp_ms=round(lcp, 1) if lcp is not None else None,
         cls=round(cls_val, 3) if cls_val is not None else None,
+        tbt_ms=round(tbt, 1) if tbt is not None else None,
+        speed_index_ms=round(speed_index, 1) if speed_index is not None else None,
         load_time_ms=round(load_ms, 1) if load_ms is not None else None,
         total_requests=total_requests,
         transfer_kb=transfer_kb,
         console_errors=console_errors,
         contrast_violations=contrast_violations,
+        lighthouse_performance=_cat_score('performance'),
+        lighthouse_accessibility=_cat_score('accessibility'),
+        lighthouse_seo=_cat_score('seo'),
         error=None if has_any_metric else 'PageSpeed Insights returned no browser timing metrics.',
     )
     return BrowserAuditPackage(
@@ -129,6 +144,7 @@ async def run_pagespeed_browser_audit(
         ('category', 'performance'),
         ('category', 'accessibility'),
         ('category', 'best-practices'),
+        ('category', 'seo'),
     ]
     if api_key.strip():
         params.append(('key', api_key.strip()))

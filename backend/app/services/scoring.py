@@ -1,5 +1,5 @@
 from typing import Dict, List, Optional, Tuple
-from app.models.schemas import AuditFinding, CategoryScores, ReportSummary
+from app.models.schemas import AuditFinding, BrowserTelemetry, CategoryScores, ReportSummary
 
 CATEGORY_WEIGHTS = {
     'seo': 0.30,
@@ -15,7 +15,10 @@ STATUS_POINTS = {
 }
 
 
-def compute_scores_and_summary(findings: List[AuditFinding]) -> Tuple[CategoryScores, ReportSummary]:
+def compute_scores_and_summary(
+    findings: List[AuditFinding],
+    browser: Optional[BrowserTelemetry] = None,
+) -> Tuple[CategoryScores, ReportSummary]:
     buckets: Dict[str, List[float]] = {k: [] for k in CATEGORY_WEIGHTS}
 
     checks_completed = 0
@@ -53,6 +56,22 @@ def compute_scores_and_summary(findings: List[AuditFinding]) -> Tuple[CategorySc
         return round(sum(vals) / len(vals), 1)
 
     cat_scores = {k: _avg(v) for k, v in buckets.items()}
+
+    # Calibrate with real Lighthouse category scores when PageSpeed telemetry is present
+    # so live and local reports align closely with Google PageSpeed Insights.
+    if browser is not None:
+        lighthouse_calibration = {
+            'performance': (browser.lighthouse_performance, 0.90),
+            'accessibility': (browser.lighthouse_accessibility, 0.85),
+            'seo': (browser.lighthouse_seo, 0.80),
+        }
+        for key, (lh_val, lh_weight) in lighthouse_calibration.items():
+            if lh_val is not None:
+                rule_val = cat_scores.get(key)
+                if rule_val is not None:
+                    cat_scores[key] = round(lh_weight * lh_val + (1.0 - lh_weight) * rule_val, 1)
+                else:
+                    cat_scores[key] = round(lh_val, 1)
 
     weighted_sum = 0.0
     weight_total = 0.0

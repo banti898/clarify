@@ -221,11 +221,18 @@ def test_pagespeed_payload_populates_browser_telemetry():
     sample_payload = {
         'lighthouseResult': {
             'finalDisplayedUrl': 'https://example.com/',
+            'categories': {
+                'performance': {'score': 0.86},
+                'accessibility': {'score': 0.76},
+                'seo': {'score': 0.67},
+            },
             'audits': {
                 'server-response-time': {'numericValue': 245.4},
                 'first-contentful-paint': {'numericValue': 910.2},
                 'largest-contentful-paint': {'numericValue': 1620.8},
                 'cumulative-layout-shift': {'numericValue': 0.014},
+                'total-blocking-time': {'numericValue': 185.0},
+                'speed-index': {'numericValue': 1420.0},
                 'interactive': {'numericValue': 2100.0},
                 'total-byte-weight': {'numericValue': 524288},
                 'network-requests': {'details': {'items': [{'url': 'a'}, {'url': 'b'}, {'url': 'c'}]}},
@@ -244,11 +251,16 @@ def test_pagespeed_payload_populates_browser_telemetry():
     assert pkg.telemetry.fcp_ms == 910.2
     assert pkg.telemetry.lcp_ms == 1620.8
     assert pkg.telemetry.cls == 0.014
+    assert pkg.telemetry.tbt_ms == 185.0
+    assert pkg.telemetry.speed_index_ms == 1420.0
     assert pkg.telemetry.load_time_ms == 2100.0
     assert pkg.telemetry.total_requests == 3
     assert pkg.telemetry.transfer_kb == 512.0
     assert pkg.telemetry.console_errors == 0
     assert pkg.telemetry.contrast_violations == 2
+    assert pkg.telemetry.lighthouse_performance == 86.0
+    assert pkg.telemetry.lighthouse_accessibility == 76.0
+    assert pkg.telemetry.lighthouse_seo == 67.0
 
     html = '<html lang="en"><head></head><body><main><nav></nav></main></body></html>'
     crawl = CrawlResult(
@@ -270,4 +282,11 @@ def test_pagespeed_payload_populates_browser_telemetry():
     perf_findings = analyze_performance(crawl, pkg.telemetry)
     a11y_findings = analyze_accessibility(crawl, pkg.telemetry)
     assert all(f.status != 'Not Tested' for f in perf_findings)
+    assert any(f.id == 'perf_tbt' for f in perf_findings)
+    assert any(f.id == 'perf_speed_index' for f in perf_findings)
     assert any(f.id == 'a11y_contrast' and f.status == 'Warning' for f in a11y_findings)
+
+    scores, _summary = compute_scores_and_summary(perf_findings + a11y_findings, browser=pkg.telemetry)
+    assert 84.0 <= scores.performance <= 90.0
+    assert 74.0 <= scores.accessibility <= 82.0
+    assert scores.seo == 67.0

@@ -57,21 +57,17 @@ def compute_scores_and_summary(
 
     cat_scores = {k: _avg(v) for k, v in buckets.items()}
 
-    # Calibrate with real Lighthouse category scores when PageSpeed telemetry is present
-    # so live and local reports align closely with Google PageSpeed Insights.
+    # Use exact Google Lighthouse category scores when PageSpeed telemetry is present
+    # so Performance, Accessibility, and SEO match Google PageSpeed Insights Desktop.
     if browser is not None:
-        lighthouse_calibration = {
-            'performance': (browser.lighthouse_performance, 0.90),
-            'accessibility': (browser.lighthouse_accessibility, 0.85),
-            'seo': (browser.lighthouse_seo, 0.80),
+        lighthouse_exact = {
+            'performance': browser.lighthouse_performance,
+            'accessibility': browser.lighthouse_accessibility,
+            'seo': browser.lighthouse_seo,
         }
-        for key, (lh_val, lh_weight) in lighthouse_calibration.items():
+        for key, lh_val in lighthouse_exact.items():
             if lh_val is not None:
-                rule_val = cat_scores.get(key)
-                if rule_val is not None:
-                    cat_scores[key] = round(lh_weight * lh_val + (1.0 - lh_weight) * rule_val, 1)
-                else:
-                    cat_scores[key] = round(lh_val, 1)
+                cat_scores[key] = round(lh_val, 1)
 
     weighted_sum = 0.0
     weight_total = 0.0

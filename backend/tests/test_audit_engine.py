@@ -287,6 +287,6 @@ def test_pagespeed_payload_populates_browser_telemetry():
     assert any(f.id == 'a11y_contrast' and f.status == 'Warning' for f in a11y_findings)
 
     scores, _summary = compute_scores_and_summary(perf_findings + a11y_findings, browser=pkg.telemetry)
-    assert 84.0 <= scores.performance <= 90.0
-    assert 74.0 <= scores.accessibility <= 82.0
+    assert scores.performance == 86.0
+    assert scores.accessibility == 76.0
     assert scores.seo == 67.0

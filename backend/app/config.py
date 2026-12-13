@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     http_timeout_seconds: float = 15.0
     browser_timeout_ms: int = 22000
     enable_headless_browser: bool = True
+    enable_pagespeed_fallback: bool = True
+    pagespeed_api_key: str = ''
+    pagespeed_timeout_seconds: float = 40.0
 
     # Open IP Rate Limiting
     rate_limit_per_minute: int = 10

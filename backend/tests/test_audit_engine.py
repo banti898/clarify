@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 import pytest
 from fastapi.testclient import TestClient
 
+from app.analyzers.accessibility import analyze_accessibility
 from app.analyzers.performance import analyze_performance
 from app.analyzers.seo import analyze_seo
 from app.main import app, repo
@@ -15,6 +16,7 @@ from app.models.schemas import (
 )
 from app.security.ssrf import SSRFValidationError, validate_public_url
 from app.services.crawler import CrawlResult, CrawledPage
+from app.services.pagespeed_audit import parse_pagespeed_payload
 from app.services.pdf_exporter import generate_audit_pdf
 from app.services.recommender import build_rule_based_recommendations
 from app.services.scoring import compute_scores_and_summary
@@ -213,3 +215,59 @@ def test_health_export_and_email_config_error():
 
         mail_res = client.post(f'/api/audit/{scan_id}/email', json={'recipient_email': 'user@example.com'})
         assert mail_res.status_code == 503
+
+
+def test_pagespeed_payload_populates_browser_telemetry():
+    sample_payload = {
+        'lighthouseResult': {
+            'finalDisplayedUrl': 'https://example.com/',
+            'audits': {
+                'server-response-time': {'numericValue': 245.4},
+                'first-contentful-paint': {'numericValue': 910.2},
+                'largest-contentful-paint': {'numericValue': 1620.8},
+                'cumulative-layout-shift': {'numericValue': 0.014},
+                'interactive': {'numericValue': 2100.0},
+                'total-byte-weight': {'numericValue': 524288},
+                'network-requests': {'details': {'items': [{'url': 'a'}, {'url': 'b'}, {'url': 'c'}]}},
+                'errors-in-console': {'score': 1, 'scoreDisplayMode': 'binary', 'details': {'items': []}},
+                'color-contrast': {
+                    'score': 0,
+                    'scoreDisplayMode': 'binary',
+                    'details': {'items': [{'node': {}}, {'node': {}}]},
+                },
+            },
+        }
+    }
+    pkg = parse_pagespeed_payload(sample_payload)
+    assert pkg.telemetry.tested is True
+    assert pkg.telemetry.ttfb_ms == 245.4
+    assert pkg.telemetry.fcp_ms == 910.2
+    assert pkg.telemetry.lcp_ms == 1620.8
+    assert pkg.telemetry.cls == 0.014
+    assert pkg.telemetry.load_time_ms == 2100.0
+    assert pkg.telemetry.total_requests == 3
+    assert pkg.telemetry.transfer_kb == 512.0
+    assert pkg.telemetry.console_errors == 0
+    assert pkg.telemetry.contrast_violations == 2
+
+    html = '<html lang="en"><head></head><body><main><nav></nav></main></body></html>'
+    crawl = CrawlResult(
+        start_url='https://example.com/',
+        final_url='https://example.com/',
+        pages=[
+            CrawledPage(
+                url='https://example.com/',
+                final_url='https://example.com/',
+                status_code=200,
+                response_time_ms=250.0,
+                content_bytes=len(html),
+                wire_bytes=len(html),
+                headers={'content-encoding': 'gzip'},
+                html=html,
+            )
+        ],
+    )
+    perf_findings = analyze_performance(crawl, pkg.telemetry)
+    a11y_findings = analyze_accessibility(crawl, pkg.telemetry)
+    assert all(f.status != 'Not Tested' for f in perf_findings)
+    assert any(f.id == 'a11y_contrast' and f.status == 'Warning' for f in a11y_findings)

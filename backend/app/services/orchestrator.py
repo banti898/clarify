@@ -10,6 +10,7 @@ from app.models.schemas import AuditReportResponse, BrowserTelemetry
 from app.security.ssrf import SSRFValidationError, validate_public_url
 from app.services.browser_audit import BrowserAuditPackage, run_headless_browser_audit
 from app.services.crawler import crawl_website
+from app.services.pagespeed_audit import run_pagespeed_browser_audit
 from app.services.recommender import build_rule_based_recommendations
 from app.services.scoring import compute_scores_and_summary
 from app.storage.repository import ScanRepository
@@ -53,6 +54,22 @@ async def execute_audit_pipeline(
             browser_pkg = BrowserAuditPackage(
                 telemetry=BrowserTelemetry(tested=False, error='Headless browser disabled in config.')
             )
+
+        if not browser_pkg.telemetry.tested and settings.enable_pagespeed_fallback:
+            await repo.update_scan(
+                scan_id,
+                {
+                    'current_stage': 'crawling',
+                    'message': 'Fetching remote Lighthouse Core Web Vitals & contrast telemetry...',
+                },
+            )
+            psi_pkg = await run_pagespeed_browser_audit(
+                normalized_url,
+                api_key=settings.pagespeed_api_key,
+                timeout_seconds=settings.pagespeed_timeout_seconds,
+            )
+            if psi_pkg.telemetry.tested:
+                browser_pkg = psi_pkg
 
         browser_telemetry = browser_pkg.telemetry
         rendered_html = browser_pkg.rendered_html

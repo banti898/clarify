@@ -99,6 +99,18 @@ def parse_pagespeed_payload(data: Dict[str, Any]) -> BrowserAuditPackage:
     has_any_metric = any(v is not None for v in (fcp, lcp, cls_val, ttfb))
     final_url = lh.get('finalDisplayedUrl') or lh.get('finalUrl')
 
+    screenshot_audit = audits.get('final-screenshot')
+    raw_shot = (
+        screenshot_audit.get('details', {}).get('data')
+        if isinstance(screenshot_audit, dict) and isinstance(screenshot_audit.get('details'), dict)
+        else None
+    )
+    screenshot_data_url = (
+        raw_shot
+        if isinstance(raw_shot, str) and raw_shot.startswith('data:image/')
+        else None
+    )
+
     telemetry = BrowserTelemetry(
         tested=has_any_metric,
         ttfb_ms=round(ttfb, 1) if ttfb is not None else None,
@@ -115,6 +127,7 @@ def parse_pagespeed_payload(data: Dict[str, Any]) -> BrowserAuditPackage:
         lighthouse_performance=_cat_score('performance'),
         lighthouse_accessibility=_cat_score('accessibility'),
         lighthouse_seo=_cat_score('seo'),
+        screenshot_data_url=screenshot_data_url,
         error=None if has_any_metric else 'PageSpeed Insights returned no browser timing metrics.',
     )
     return BrowserAuditPackage(

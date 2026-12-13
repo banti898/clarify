@@ -1,4 +1,5 @@
 import asyncio
+import base64
 from dataclasses import dataclass
 import logging
 import sys
@@ -245,6 +246,13 @@ async def _run_async_browser_audit(url: str, timeout_ms: int) -> BrowserAuditPac
             total_bytes = max(transfer_bytes, int(metrics.get('resourceTransferBytes') or 0))
             total_reqs = max(request_count, int(metrics.get('resourceCount') or 0))
 
+            screenshot_data_url: Optional[str] = None
+            try:
+                shot_bytes = await page.screenshot(type='jpeg', quality=60)
+                screenshot_data_url = f"data:image/jpeg;base64,{base64.b64encode(shot_bytes).decode('ascii')}"
+            except Exception:
+                screenshot_data_url = None
+
             telemetry = BrowserTelemetry(
                 tested=True,
                 ttfb_ms=round(metrics['ttfb'], 1) if metrics.get('ttfb') is not None else None,
@@ -261,6 +269,7 @@ async def _run_async_browser_audit(url: str, timeout_ms: int) -> BrowserAuditPac
                 transfer_kb=round(total_bytes / 1024.0, 1) if total_bytes else None,
                 console_errors=console_errors,
                 contrast_violations=int(metrics.get('contrastIssues') or 0),
+                screenshot_data_url=screenshot_data_url,
             )
             return BrowserAuditPackage(
                 telemetry=telemetry,

@@ -29,6 +29,7 @@ import {
   Layers,
   Loader2,
   Activity,
+  Monitor,
 } from 'lucide-react';
 import ScoreRing from '../components/ScoreRing';
 import { StatusBadge, PriorityBadge } from '../components/StatusBadge';
@@ -330,41 +331,87 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Headless Browser Core Web Vitals Strip */}
-      {browser.tested && (
-        <div className="surface-card cwv-strip dash-reveal">
-          <div className="cwv-head">
-            <Activity size={16} />
-            <span>Headless Browser Telemetry (Real Render Pass)</span>
-          </div>
-          <div className="cwv-grid">
-            <div className="cwv-metric">
-              <span className="cwv-label">TTFB</span>
-              <strong className="mono">{browser.ttfb_ms != null ? `${browser.ttfb_ms} ms` : '—'}</strong>
+      {/* Headless Browser Core Web Vitals + Rendered Page Snapshot */}
+      {(browser.tested || browser.screenshot_data_url) && (
+        <div
+          className={`telemetry-preview-grid ${
+            browser.screenshot_data_url ? 'has-preview' : ''
+          }`}
+        >
+          {browser.tested && (
+            <div className="surface-card cwv-strip dash-reveal">
+              <div className="cwv-head">
+                <Activity size={16} />
+                <span>Headless Browser Telemetry (Real Render Pass)</span>
+              </div>
+              <div className="cwv-grid">
+                <div className="cwv-metric">
+                  <span className="cwv-label">TTFB</span>
+                  <strong className="mono">{browser.ttfb_ms != null ? `${browser.ttfb_ms} ms` : '—'}</strong>
+                </div>
+                <div className="cwv-metric">
+                  <span className="cwv-label">FCP</span>
+                  <strong className="mono">{browser.fcp_ms != null ? `${browser.fcp_ms} ms` : '—'}</strong>
+                </div>
+                <div className="cwv-metric">
+                  <span className="cwv-label">LCP</span>
+                  <strong className="mono">{browser.lcp_ms != null ? `${browser.lcp_ms} ms` : '—'}</strong>
+                </div>
+                <div className="cwv-metric">
+                  <span className="cwv-label">CLS</span>
+                  <strong className="mono">{browser.cls != null ? browser.cls : '—'}</strong>
+                </div>
+                <div className="cwv-metric">
+                  <span className="cwv-label">TBT</span>
+                  <strong className="mono">{browser.tbt_ms != null ? `${browser.tbt_ms} ms` : '—'}</strong>
+                </div>
+                <div className="cwv-metric">
+                  <span className="cwv-label">Speed Index</span>
+                  <strong className="mono">
+                    {browser.speed_index_ms != null ? `${browser.speed_index_ms} ms` : '—'}
+                  </strong>
+                </div>
+                <div className="cwv-metric">
+                  <span className="cwv-label">Load Time</span>
+                  <strong className="mono">{browser.load_time_ms != null ? `${browser.load_time_ms} ms` : '—'}</strong>
+                </div>
+                <div className="cwv-metric">
+                  <span className="cwv-label">Requests / Size</span>
+                  <strong className="mono">
+                    {browser.total_requests ?? 0} / {browser.transfer_kb ?? 0} KB
+                  </strong>
+                </div>
+              </div>
             </div>
-            <div className="cwv-metric">
-              <span className="cwv-label">FCP</span>
-              <strong className="mono">{browser.fcp_ms != null ? `${browser.fcp_ms} ms` : '—'}</strong>
+          )}
+
+          {browser.screenshot_data_url && (
+            <div className="surface-card site-preview-card dash-reveal">
+              <div className="preview-card-head">
+                <div className="cwv-head">
+                  <Monitor size={16} />
+                  <span>Rendered Viewport Snapshot</span>
+                </div>
+                <span className="preview-viewport-tag mono">Desktop</span>
+              </div>
+              <div className="preview-browser-frame">
+                <div className="preview-chrome-bar" aria-hidden="true">
+                  <span className="preview-dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="preview-address mono">{report.url}</span>
+                </div>
+                <img
+                  src={browser.screenshot_data_url}
+                  alt={`Captured desktop viewport of ${report.url}`}
+                  className="preview-screenshot-img"
+                  loading="lazy"
+                />
+              </div>
             </div>
-            <div className="cwv-metric">
-              <span className="cwv-label">LCP</span>
-              <strong className="mono">{browser.lcp_ms != null ? `${browser.lcp_ms} ms` : '—'}</strong>
-            </div>
-            <div className="cwv-metric">
-              <span className="cwv-label">CLS</span>
-              <strong className="mono">{browser.cls != null ? browser.cls : '—'}</strong>
-            </div>
-            <div className="cwv-metric">
-              <span className="cwv-label">Load Time</span>
-              <strong className="mono">{browser.load_time_ms != null ? `${browser.load_time_ms} ms` : '—'}</strong>
-            </div>
-            <div className="cwv-metric">
-              <span className="cwv-label">Requests / Size</span>
-              <strong className="mono">
-                {browser.total_requests ?? 0} / {browser.transfer_kb ?? 0} KB
-              </strong>
-            </div>
-          </div>
+          )}
         </div>
       )}
 

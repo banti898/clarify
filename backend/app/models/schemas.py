@@ -92,6 +92,7 @@ class BrowserTelemetry(BaseModel):
     lighthouse_performance: Optional[float] = None
     lighthouse_accessibility: Optional[float] = None
     lighthouse_seo: Optional[float] = None
+    screenshot_data_url: Optional[str] = None
     error: Optional[str] = None
 
 

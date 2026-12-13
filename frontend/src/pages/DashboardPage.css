@@ -183,11 +183,25 @@
   font-size: 0.82rem;
 }
 
-/* Headless Browser CWV Strip */
+/* Headless Browser CWV + Viewport Preview */
+.telemetry-preview-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+  align-items: stretch;
+}
+
+.telemetry-preview-grid.has-preview {
+  grid-template-columns: 1.25fr 0.75fr;
+}
+
 .cwv-strip {
   padding: var(--card-pad);
-  margin-bottom: 20px;
   background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .cwv-head {
@@ -203,8 +217,86 @@
 
 .cwv-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
+}
+
+.site-preview-card {
+  padding: var(--card-pad);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
+}
+
+.preview-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.preview-card-head .cwv-head {
+  margin-bottom: 0;
+}
+
+.preview-viewport-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-chip);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.preview-browser-frame {
+  border-radius: var(--card-inner-radius);
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.preview-chrome-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.preview-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.preview-dots i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border-default);
+}
+
+.preview-address {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-screenshot-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  background: var(--bg-surface);
 }
 
 .cwv-metric {
@@ -231,6 +323,10 @@
 }
 
 @media (max-width: 960px) {
+  .telemetry-preview-grid.has-preview {
+    grid-template-columns: 1fr;
+  }
+
   .cwv-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

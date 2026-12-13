@@ -242,6 +242,9 @@ def test_pagespeed_payload_populates_browser_telemetry():
                     'scoreDisplayMode': 'binary',
                     'details': {'items': [{'node': {}}, {'node': {}}]},
                 },
+                'final-screenshot': {
+                    'details': {'data': 'data:image/jpeg;base64,/9j/4AAQSkZJRg=='},
+                },
             },
         }
     }
@@ -261,6 +264,7 @@ def test_pagespeed_payload_populates_browser_telemetry():
     assert pkg.telemetry.lighthouse_performance == 86.0
     assert pkg.telemetry.lighthouse_accessibility == 76.0
     assert pkg.telemetry.lighthouse_seo == 67.0
+    assert pkg.telemetry.screenshot_data_url == 'data:image/jpeg;base64,/9j/4AAQSkZJRg=='
 
     html = '<html lang="en"><head></head><body><main><nav></nav></main></body></html>'
     crawl = CrawlResult(

@@ -1,0 +1,159 @@
+.score-ring-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-ring-svg {
+  transform: rotate(-90deg);
+}
+
+.score-ring-track {
+  fill: none;
+  stroke: rgba(107, 144, 128, 0.16);
+}
+
+.score-ring-progress {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+}
+
+.score-ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.score-ring-value {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.score-ring-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Badges */
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--card-inner-radius);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.badge-pass {
+  background: var(--status-pass-soft);
+  color: var(--status-pass);
+  border: 1px solid rgba(0, 200, 43, 0.28);
+}
+
+.badge-warning {
+  background: var(--status-warn-soft);
+  color: var(--status-warn);
+  border: 1px solid rgba(217, 119, 6, 0.24);
+}
+
+.badge-fail {
+  background: var(--status-fail-soft);
+  color: var(--status-fail);
+  border: 1px solid rgba(220, 38, 38, 0.22);
+}
+
+.badge-neutral {
+  background: var(--status-neutral-soft);
+  color: var(--status-neutral);
+  border: 1px solid var(--border-subtle);
+}
+
+.badge-critical {
+  background: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+  border: 1px solid rgba(220, 38, 38, 0.26);
+}
+
+.badge-high {
+  background: rgba(234, 88, 12, 0.12);
+  color: #c2410c;
+  border: 1px solid rgba(234, 88, 12, 0.24);
+}
+
+.badge-medium {
+  background: rgba(217, 119, 6, 0.12);
+  color: #b45309;
+  border: 1px solid rgba(217, 119, 6, 0.24);
+}
+
+.badge-low {
+  background: rgba(107, 144, 128, 0.14);
+  color: var(--text-primary);
+  border: 1px solid rgba(107, 144, 128, 0.28);
+}
+
+/* Empty State */
+.empty-state-card {
+  max-width: 560px;
+  margin: 64px auto;
+  padding: 40px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.empty-state-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--card-inner-radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-chip);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.empty-state-icon.is-error {
+  background: var(--status-fail-soft);
+  border-color: rgba(220, 38, 38, 0.24);
+  color: var(--status-fail);
+}
+
+.empty-state-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.empty-state-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 440px;
+  line-height: 1.6;
+}
+
+.empty-state-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}

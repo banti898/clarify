@@ -1,0 +1,137 @@
+.loading-page {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.loading-card {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--card-pad);
+}
+
+.loading-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.loading-radar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--card-inner-radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-chip);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+}
+
+.loading-radar.is-error {
+  background: var(--status-fail-soft);
+  border-color: rgba(220, 38, 38, 0.24);
+  color: var(--status-fail);
+}
+
+.loading-title {
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+
+.loading-url-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--card-inner-radius);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.loading-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 520px;
+}
+
+.stages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.stage-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: var(--card-inner-radius);
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.stage-row.is-active {
+  background: var(--bg-elevated);
+  border-color: var(--border-default);
+}
+
+.stage-row.is-done {
+  border-color: rgba(0, 200, 43, 0.32);
+}
+
+.stage-icon {
+  margin-top: 2px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.stage-row.is-active .stage-icon {
+  color: var(--text-primary);
+}
+
+.stage-row.is-done .stage-icon {
+  color: #00c82b;
+}
+
+.stage-label {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stage-detail {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.loading-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pages-counter {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.loading-actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}

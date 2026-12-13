@@ -1,0 +1,295 @@
+.site-footer {
+  position: relative;
+  width: 100%;
+  margin-top: 96px;
+  padding: 72px 0 36px;
+  background: #151d19;
+  color: #f6fff8;
+  overflow: hidden;
+  border-top: 1px solid rgba(164, 195, 178, 0.22);
+}
+
+.footer-webgl-bg {
+  z-index: 0;
+}
+
+.footer-shader-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at 75% 15%, transparent 10%, rgba(21, 29, 25, 0.42) 80%);
+  pointer-events: none;
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.footer-hero-band {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 32px;
+  align-items: end;
+  padding-bottom: 42px;
+  border-bottom: 1px solid rgba(204, 227, 222, 0.16);
+}
+
+.footer-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #91ffa9;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(45, 255, 90, 0.12);
+  border: 1px solid rgba(145, 255, 169, 0.25);
+  margin-bottom: 16px;
+}
+
+.footer-headline {
+  color: #f6fff8;
+  font-size: clamp(1.85rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* Concentric CTA Card inside Footer: 26px outer - 16px pad - 1px border = 9px inner */
+.footer-cta-card {
+  --f-card-r: 26px;
+  --f-card-p: 18px;
+  --f-card-b: 1px;
+  --f-card-inner: calc(var(--f-card-r) - var(--f-card-p) - var(--f-card-b));
+
+  background: rgba(28, 43, 35, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: var(--f-card-b) solid rgba(164, 195, 178, 0.24);
+  border-radius: var(--f-card-r);
+  padding: var(--f-card-p);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-cta-desc {
+  font-size: 0.92rem;
+  color: #cce3de;
+  line-height: 1.55;
+}
+
+.footer-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-btn-vibrant {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 20px;
+  border-radius: var(--f-card-inner);
+  background: #2dff5a;
+  color: #151d19;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 24px rgba(45, 255, 90, 0.24);
+  transition: background-color 0.18s ease;
+}
+
+.footer-btn-vibrant:hover {
+  background: #91ffa9;
+}
+
+.footer-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: var(--f-card-inner);
+  border: 1px solid rgba(204, 227, 222, 0.34);
+  color: #f6fff8;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.footer-btn-outline:hover {
+  background: rgba(164, 195, 178, 0.16);
+  border-color: rgba(204, 227, 222, 0.6);
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 36px;
+}
+
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-brand-desc {
+  font-size: 0.9rem;
+  color: #c3d3cc;
+  max-width: 390px;
+  line-height: 1.65;
+}
+
+.footer-pillar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.footer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(56, 86, 70, 0.55);
+  border: 1px solid rgba(164, 195, 178, 0.24);
+  color: #eaf4f4;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.footer-col-title {
+  color: #91ffa9;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+.footer-col-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 240px;
+  font-size: 0.9rem;
+  color: #cce3de;
+}
+
+.footer-col-list a {
+  color: #cce3de;
+  transition: color 0.16s ease, transform 0.16s ease;
+}
+
+.footer-col-list a:hover {
+  color: #2dff5a;
+  transform: translateX(3px);
+}
+
+.footer-pct {
+  font-size: 0.78rem;
+  color: #91ffa9;
+  font-weight: 600;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  border-top: 1px solid rgba(204, 227, 222, 0.14);
+}
+
+.footer-copy {
+  font-size: 0.84rem;
+  color: #a5bdb3;
+}
+
+.footer-tech-tag {
+  font-size: 0.75rem;
+  color: #a4c3b2;
+}
+
+@media (max-width: 900px) {
+  .footer-hero-band,
+  .footer-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark Mode Tailwind Stone Footer Overrides */
+.dark .site-footer {
+  background: var(--color-stone-950);
+  color: var(--color-stone-50);
+  border-top-color: color-mix(in oklch, var(--color-stone-300) 16%, transparent);
+}
+
+.dark .footer-shader-scrim {
+  background: radial-gradient(circle at 75% 15%, transparent 10%, rgba(12, 10, 9, 0.5) 80%);
+}
+
+.dark .footer-cta-card {
+  background: color-mix(in oklch, var(--color-stone-900) 80%, transparent);
+  border-color: color-mix(in oklch, var(--color-stone-300) 18%, transparent);
+}
+
+.dark .footer-cta-desc,
+.dark .footer-brand-desc,
+.dark .footer-col-list li,
+.dark .footer-col-list a {
+  color: var(--color-stone-300);
+}
+
+.dark .footer-chip {
+  background: var(--color-stone-800);
+  border-color: color-mix(in oklch, var(--color-stone-300) 18%, transparent);
+  color: var(--color-stone-100);
+}
+
+.dark .footer-copy,
+.dark .footer-tech-tag {
+  color: var(--color-stone-400);
+}
+
+.dark .footer-eyebrow {
+  color: var(--color-stone-50);
+  background: rgba(145, 255, 169, 0.12);
+  border-color: rgba(145, 255, 169, 0.28);
+}
+
+.dark .footer-col-title,
+.dark .footer-pct {
+  color: var(--color-stone-50);
+}
+
+.dark .footer-col-list a:hover {
+  color: #91ffa9;
+}
+
+.dark .footer-btn-vibrant {
+  background: #91ffa9;
+  color: var(--color-stone-950);
+  box-shadow: 0 8px 24px rgba(145, 255, 169, 0.22);
+}
+
+.dark .footer-btn-vibrant:hover {
+  background: #b4ffc5;
+}

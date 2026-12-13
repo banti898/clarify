@@ -1,0 +1,296 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(21, 29, 25, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Concentric Modal Card: 28px outer - 20px pad - 1px border = 7px inner */
+.modal-card {
+  --m-radius: 28px;
+  --m-pad: 20px;
+  --m-border: 1px;
+  --m-inner: calc(var(--m-radius) - var(--m-pad) - var(--m-border));
+
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-surface);
+  border: var(--m-border) solid var(--border-default);
+  border-radius: var(--m-radius);
+  padding: var(--m-pad);
+  box-shadow: 0 28px 64px -16px rgba(21, 29, 25, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-card.is-wide {
+  max-width: 620px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.modal-icon-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--m-inner);
+  background: var(--bg-chip);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modal-icon-badge.is-vibrant {
+  background: #151d19;
+  color: #2dff5a;
+}
+
+.modal-subtitle {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.modal-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.modal-close-btn:hover {
+  background: var(--bg-elevated-hover);
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.modal-input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: var(--m-inner);
+  border: 1px solid var(--border-default);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.modal-input:focus {
+  border-color: #385646;
+  box-shadow: 0 0 0 3px rgba(107, 144, 128, 0.16);
+}
+
+.modal-alert {
+  padding: 10px 12px;
+  border-radius: var(--m-inner);
+  font-size: 0.84rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.modal-alert.is-error {
+  background: var(--status-fail-soft);
+  color: var(--status-fail);
+  border: 1px solid rgba(220, 38, 38, 0.22);
+}
+
+.modal-alert.is-success {
+  background: var(--status-pass-soft);
+  color: var(--status-pass);
+  border: 1px solid rgba(0, 200, 43, 0.25);
+}
+
+.modal-alert.is-info {
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Payment Gateway UI Styles */
+.pay-plan-banner {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #151d19;
+  color: #f6fff8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pay-price {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #2dff5a;
+}
+
+.pay-price span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #c3d3cc;
+}
+
+.pay-cycle-toggle {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: #2a3933;
+  gap: 4px;
+}
+
+.pay-cycle-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #c3d3cc;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pay-cycle-btn.is-active {
+  background: #2dff5a;
+  color: #151d19;
+}
+
+.pay-perks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pay-perk-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  padding: 7px 10px;
+  border-radius: var(--m-inner);
+  background: var(--bg-elevated);
+}
+
+.pay-perk-item svg {
+  color: var(--status-pass);
+  flex-shrink: 0;
+}
+
+.pay-method-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--bg-elevated);
+}
+
+.pay-method-tab {
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.pay-method-tab.is-active {
+  background: var(--accent-deep);
+  color: var(--accent-on-primary);
+}
+
+.pay-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .pay-perks-grid,
+  .pay-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dark .modal-backdrop {
+  background: rgba(12, 10, 9, 0.72);
+}
+
+.dark .pay-plan-banner {
+  background: var(--color-stone-950);
+  border: 1px solid color-mix(in oklch, var(--color-stone-300) 16%, transparent);
+}
+
+.dark .pay-cycle-toggle {
+  background: var(--color-stone-800);
+}
+
+.dark .pay-price,
+.dark .modal-icon-badge.is-vibrant {
+  color: #91ffa9;
+}
+
+.dark .pay-cycle-btn.is-active {
+  background: #91ffa9;
+  color: var(--color-stone-950);
+}

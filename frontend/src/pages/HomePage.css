@@ -41,35 +41,6 @@
   margin: 0 auto;
 }
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--bg-surface-glass);
-  border: 1px solid var(--border-default);
-  color: var(--text-secondary);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  margin-bottom: 22px;
-  backdrop-filter: blur(8px);
-}
-
-.hero-badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: #00c82b;
-  box-shadow: 0 0 0 3px rgba(45, 255, 90, 0.28);
-}
-
-.dark .hero-badge-dot {
-  background: #91ffa9;
-  box-shadow: 0 0 0 3px rgba(145, 255, 169, 0.25);
-}
-
 .hero-title {
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -264,15 +235,6 @@
 
 .workflow-section .section-header {
   margin-bottom: 36px;
-}
-
-.section-eyebrow {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--accent-heading-highlight);
-  margin-bottom: 10px;
 }
 
 .section-title {

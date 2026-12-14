@@ -252,16 +252,6 @@ export default function HomePage({ ready = true }) {
         <div className="hero-grid-overlay" aria-hidden="true" />
 
         <div className="container hero-content">
-          <Motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-            animate={reducedMotion || ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-            transition={{ duration: reducedMotion ? 0 : 0.45 }}
-            className="hero-badge mono"
-          >
-            <span className="hero-badge-dot" />
-            WEBSITE INTELLIGENCE &amp; DIAGNOSTICS
-          </Motion.div>
-
           <SplitFlipHeading as="h1" className="hero-title" ready={ready} delay={0.04} stagger={0.018}>
             Audit any website for
           </SplitFlipHeading>
@@ -380,7 +370,6 @@ export default function HomePage({ ready = true }) {
         <div className="container">
           <div className="section-header-row scroll-reveal-block">
             <div className="section-header">
-              <span className="section-eyebrow mono">FOUR DIAGNOSTIC PILLARS</span>
               <SplitFlipHeading as="h2" className="section-title" scrollTrigger stagger={0.016}>
                 Precision telemetry across every layer.
               </SplitFlipHeading>
@@ -445,7 +434,6 @@ export default function HomePage({ ready = true }) {
       <section className="section-block workflow-section">
         <div className="container">
           <div className="section-header scroll-reveal-block">
-            <span className="section-eyebrow mono">DETERMINISTIC PIPELINE</span>
             <SplitFlipHeading as="h2" className="section-title" scrollTrigger stagger={0.016}>
               How clarify works under the hood.
             </SplitFlipHeading>

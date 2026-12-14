@@ -190,7 +190,6 @@ export default function DashboardPage() {
       {/* Top Header */}
       <div className="dashboard-header">
         <div>
-          <span className="dash-eyebrow mono">CLARIFY INTELLIGENCE OVERVIEW</span>
           <SplitFlipHeading as="h1" className="dashboard-title" stagger={0.018}>
             Website Health Overview
           </SplitFlipHeading>

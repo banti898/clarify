@@ -51,7 +51,6 @@ export default function Footer() {
         {/* Top CTA Banner inside Bold Full-Width Footer */}
         <div className="footer-hero-band footer-reveal">
           <div className="footer-hero-copy">
-            <span className="footer-eyebrow mono">WEBSITE INTELLIGENCE PLATFORM</span>
             <SplitFlipHeading as="h2" className="footer-headline" scrollTrigger stagger={0.018}>
               Make every page faster, safer, and crystal clear.
             </SplitFlipHeading>

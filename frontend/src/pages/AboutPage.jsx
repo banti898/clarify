@@ -56,7 +56,6 @@ export default function AboutPage() {
   return (
     <div ref={pageRef} className="container about-page">
       <div className="about-hero">
-        <span className="about-eyebrow mono">ARCHITECTURE &amp; METHODOLOGY</span>
         <SplitFlipHeading as="h1" className="about-title" stagger={0.02}>
           About clarify
         </SplitFlipHeading>

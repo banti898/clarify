@@ -308,11 +308,6 @@ export default function PricingPage() {
 
         <div className="container pricing-stage-inner">
           <header className="pricing-hero-header">
-            <div className="pricing-eyebrow">
-              <span className="pricing-eyebrow-dot" />
-              Transparent INR Plans &amp; Major Release Tiers
-            </div>
-
             <SplitFlipHeading
               as="h1"
               className="pricing-title"

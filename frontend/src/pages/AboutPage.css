@@ -8,15 +8,6 @@
   margin-bottom: 36px;
 }
 
-.about-eyebrow {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--accent-heading-highlight);
-  margin-bottom: 10px;
-}
-
 .about-title {
   font-weight: 800;
   margin-bottom: 16px;

@@ -52,43 +52,6 @@
   align-items: center;
 }
 
-.pricing-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(253, 255, 253, 0.78);
-  border: 1px solid var(--border-default);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-secondary);
-  margin-bottom: 18px;
-}
-
-.dark .pricing-eyebrow {
-  background: rgba(28, 25, 23, 0.78);
-  border-color: rgba(168, 162, 158, 0.22);
-  color: var(--color-stone-300);
-}
-
-.pricing-eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-emerald);
-  box-shadow: 0 0 10px var(--accent-vibrant);
-}
-
-.dark .pricing-eyebrow-dot {
-  background: #91ffa9;
-  box-shadow: 0 0 12px rgba(145, 255, 169, 0.7);
-}
-
 .pricing-title {
   font-family: var(--font-display);
   font-size: clamp(2.15rem, 4.4vw, 3.35rem);

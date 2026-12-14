@@ -21,15 +21,6 @@
   margin-bottom: 28px;
 }
 
-.dash-eyebrow {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--accent-heading-highlight);
-  margin-bottom: 8px;
-}
-
 .dashboard-title {
   font-weight: 800;
   margin-bottom: 14px;

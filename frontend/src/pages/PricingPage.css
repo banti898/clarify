@@ -182,11 +182,13 @@
   color: #91ffa9;
 }
 
-/* ══ 4 Plan Cards Grid ══ */
+/* ══ 3 Plan Cards Grid ══ */
 .pricing-cards-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1080px;
+  margin: 0 auto;
   align-items: stretch;
 }
 
@@ -775,9 +777,10 @@
   color: var(--text-secondary);
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 960px) {
   .pricing-cards-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+    max-width: 460px;
   }
 }
 

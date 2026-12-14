@@ -103,33 +103,6 @@ const PRICING_PLANS = [
       { label: 'Daily Re-Scans & 5 Team Seats', included: true },
     ],
   },
-  {
-    id: 'enterprise',
-    name: 'Enterprise',
-    dotTone: 'emerald',
-    badge: 'Agencies',
-    description: 'High-volume auditing, CI/CD gates & dedicated SLA.',
-    monthlyPrice: 5999,
-    yearlyPrice: 4799,
-    quotaValue: 'Unlimited routes',
-    ctaLabel: 'Select Enterprise',
-    ctaNote: 'Major release custom scale · Preview',
-    isFree: false,
-    perks: [
-      'Everything in Pro Scale, plus:',
-      'Unlimited seats & role access control',
-      'CI/CD webhook & regression diff gates',
-      '12-month telemetry retention archive',
-    ],
-    checklist: [
-      { label: 'Unlimited Multi-Page Crawling', included: true },
-      { label: 'Core Web Vitals (LCP, FCP, CLS, TBT)', included: true },
-      { label: 'White-Label PDF & API Webhooks', included: true },
-      { label: 'Security Headers & TLS Suite', included: true },
-      { label: 'Full WCAG + Custom Rule Gates', included: true },
-      { label: 'Hourly Re-Scans & Unlimited Seats', included: true },
-    ],
-  },
 ];
 
 const MATRIX_CATEGORIES = [
@@ -144,55 +117,55 @@ const COMPARISON_ROWS = [
     category: 'crawl',
     feature: 'Pages crawled per scan',
     note: 'Same-origin internal URL discovery depth',
-    values: ['10 pages', '50 pages', '250 pages', 'Unlimited'],
+    values: ['10 pages', '50 pages', '250 pages'],
   },
   {
     category: 'crawl',
     feature: 'SEO & metadata rule engine',
     note: 'Titles, meta tags, canonicals, structured headings',
-    values: [true, true, true, true],
+    values: [true, true, true],
   },
   {
     category: 'crawl',
     feature: 'Headless Core Web Vitals',
     note: 'Real LCP, CLS & INP measurement pass',
-    values: [true, true, true, true],
+    values: [true, true, true],
   },
   {
     category: 'crawl',
     feature: 'Scheduled automated re-scans',
     note: 'Recurring daily or weekly drift detection',
-    values: [false, 'Weekly', 'Daily', 'Hourly'],
+    values: [false, 'Weekly', 'Daily'],
   },
   {
     category: 'security',
     feature: 'Security headers & TLS inspection',
     note: 'CSP, HSTS, X-Frame-Options & mixed content checks',
-    values: [false, true, true, true],
+    values: [false, true, true],
   },
   {
     category: 'security',
     feature: 'Accessibility & WCAG conformance',
     note: 'Contrast ratios, landmarks, keyboard focus & alt rules',
-    values: [false, 'Core', 'Full Suite', 'Full + Custom'],
+    values: [false, 'Core', 'Full Suite'],
   },
   {
     category: 'team',
     feature: 'PDF & JSON downloadable reports',
     note: 'Clean developer-ready diagnostic exports',
-    values: [true, true, 'White-label', 'White-label'],
+    values: [true, true, 'White-label'],
   },
   {
     category: 'team',
     feature: 'Email delivery & alert webhooks',
     note: 'Direct SMTP report dispatch & Slack alerts',
-    values: ['SMTP', 'SMTP', 'SMTP + Alerts', 'API + Webhooks'],
+    values: ['SMTP', 'SMTP', 'SMTP + Alerts'],
   },
   {
     category: 'team',
     feature: 'Team workspace members',
     note: 'Shared dashboard & audit archive access',
-    values: ['1 user', '2 users', '5 seats', 'Unlimited'],
+    values: ['1 user', '2 users', '5 seats'],
   },
 ];
 
@@ -527,7 +500,6 @@ export default function PricingPage() {
                   <th>Starter</th>
                   <th>Growth</th>
                   <th className="featured-col">Pro Scale</th>
-                  <th>Enterprise</th>
                 </tr>
               </thead>
               <tbody>
@@ -540,7 +512,6 @@ export default function PricingPage() {
                     <td>{renderMatrixValue(row.values[0])}</td>
                     <td>{renderMatrixValue(row.values[1])}</td>
                     <td className="featured-col">{renderMatrixValue(row.values[2])}</td>
-                    <td>{renderMatrixValue(row.values[3])}</td>
                   </tr>
                 ))}
               </tbody>

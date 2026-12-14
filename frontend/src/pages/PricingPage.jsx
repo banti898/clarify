@@ -11,7 +11,6 @@ import {
   CalendarClock,
   Layers,
   Check,
-  X,
 } from 'lucide-react';
 import { SplitFlipHeading } from '../components/SplitFlipText';
 import PaymentGatewayModal from '../components/PaymentGatewayModal';
@@ -24,38 +23,27 @@ const PRICING_PLANS = [
   {
     id: 'starter',
     name: 'Starter',
-    dotTone: 'neutral',
-    badge: 'Live Today',
     description: 'Open SEO & Core Web Vitals checks for personal sites.',
     monthlyPrice: 0,
     yearlyPrice: 0,
-    quotaValue: '10 pages / scan',
+    quotaValue: '10 pages per scan',
     ctaLabel: 'Start Free Audit',
-    ctaNote: 'No sign-up or card required',
+    ctaNote: 'No account or card required',
     isFree: true,
     perks: [
       'Live SEO metadata, links & heading checks',
       'Core Web Vitals (LCP, FCP, CLS, TBT)',
+      'Performance & asset budget breakdown',
       'One-click PDF, JSON & Email export',
-    ],
-    checklist: [
-      { label: 'SEO, Meta & Crawlability Audits', included: true },
-      { label: 'Core Web Vitals (LCP, FCP, CLS, TBT)', included: true },
-      { label: 'PDF, JSON & Email Reports', included: true },
-      { label: 'Security Headers & TLS Suite', included: false },
-      { label: 'WCAG Contrast & Accessibility', included: false },
-      { label: 'Scheduled Re-Scans & Team Seats', included: false },
     ],
   },
   {
     id: 'growth',
     name: 'Growth',
-    dotTone: 'teal',
-    badge: 'Indie & Dev',
-    description: 'Built for freelancers & teams shipping weekly releases.',
+    description: 'Built for freelancers and teams shipping weekly releases.',
     monthlyPrice: 799,
     yearlyPrice: 639,
-    quotaValue: '50 pages / scan',
+    quotaValue: '50 pages per scan',
     ctaLabel: 'Choose Growth',
     ctaNote: 'Major release tier · Preview checkout',
     isFree: false,
@@ -65,24 +53,15 @@ const PRICING_PLANS = [
       'Core WCAG contrast & ARIA checks',
       '30-day saved audit history',
     ],
-    checklist: [
-      { label: 'SEO, Meta & Crawlability Audits', included: true },
-      { label: 'Core Web Vitals (LCP, FCP, CLS, TBT)', included: true },
-      { label: 'PDF, JSON & Email Reports', included: true },
-      { label: 'Security Headers & TLS Suite', included: true },
-      { label: 'WCAG Contrast & Accessibility', included: true },
-      { label: 'Scheduled Re-Scans & Team Seats', included: false },
-    ],
   },
   {
     id: 'pro-scale',
     name: 'Pro Scale',
-    dotTone: 'vibrant',
-    badge: 'Popular',
-    description: 'Complete 4-pillar site governance & monitoring.',
+    badge: 'Recommended',
+    description: 'Complete 4-pillar site governance and scheduled monitoring.',
     monthlyPrice: 1999,
     yearlyPrice: 1599,
-    quotaValue: '250 pages / scan',
+    quotaValue: '250 pages per scan',
     ctaLabel: 'Unlock Pro Scale',
     ctaNote: 'Major release flagship · Preview checkout',
     isFree: false,
@@ -92,14 +71,6 @@ const PRICING_PLANS = [
       'Full 4-pillar weighted scoring & fixes',
       'Scheduled daily & weekly re-scans',
       'White-label PDF reports & 5 team seats',
-    ],
-    checklist: [
-      { label: 'SEO, Meta & Crawlability Audits', included: true },
-      { label: 'Core Web Vitals (LCP, FCP, CLS, TBT)', included: true },
-      { label: 'White-Label PDF, JSON & Email', included: true },
-      { label: 'Security Headers & TLS Suite', included: true },
-      { label: 'Full WCAG Contrast & A11y Suite', included: true },
-      { label: 'Daily Re-Scans & 5 Team Seats', included: true },
     ],
   },
 ];
@@ -359,7 +330,7 @@ export default function PricingPage() {
             </div>
           )}
 
-          {/* 4 Plan Cards */}
+          {/* 3 Plan Cards */}
           <div className="pricing-cards-grid">
             {PRICING_PLANS.map((plan) => {
               const currentPrice =
@@ -371,69 +342,59 @@ export default function PricingPage() {
                   key={plan.id}
                   className={`pricing-card pricing-card-anim ${plan.featured ? 'featured' : ''}`}
                 >
-                  <div className="plan-top-shell">
-                    <div className="plan-showcase-well">
-                      {plan.featured && <div className="plan-pixel-shimmer" aria-hidden="true" />}
-
-                      <div className="plan-tier-header">
-                        <span className="plan-tier-label mono">
-                          <i className={`plan-tier-dot is-${plan.dotTone}`} aria-hidden="true" />
-                          {plan.name.toUpperCase()}
-                        </span>
-                        <span className="plan-depth-pill mono">{plan.quotaValue}</span>
-                      </div>
-
-                      <div className="plan-price-row">
-                        <span className="plan-price-amount">{formatINR(currentPrice)}</span>
-                        <span className="plan-price-period">
-                          {plan.isFree ? '/ forever' : '/ month'}
-                        </span>
-                        {showStrike && (
-                          <span className="plan-price-strike">{formatINR(plan.monthlyPrice)}</span>
-                        )}
-                      </div>
+                  <div className="plan-head">
+                    <div className="plan-title-row">
+                      <h2 className="plan-name">{plan.name}</h2>
+                      {plan.badge && <span className="plan-tag">{plan.badge}</span>}
                     </div>
-
                     <p className="plan-desc">{plan.description}</p>
-
-                    <button
-                      type="button"
-                      className={`btn plan-cta-btn ${
-                        plan.featured
-                          ? 'btn-vibrant'
-                          : plan.isFree
-                            ? 'btn-secondary'
-                            : 'plan-cta-outline'
-                      }`}
-                      onClick={() => handlePlanSelect(plan)}
-                    >
-                      <span>{plan.ctaLabel}</span>
-                      <ArrowUpRight size={15} />
-                    </button>
                   </div>
 
-                  <div className="plan-checklist-zone">
-                    <ul className="plan-features-list">
-                      {plan.checklist.map((item) => (
-                        <li
-                          key={item.label}
-                          className={`plan-feature-item ${
-                            item.included ? 'is-included' : 'is-excluded'
-                          }`}
-                        >
-                          <span className="plan-feature-circle" aria-hidden="true">
-                            {item.included ? (
-                              <Check size={11} strokeWidth={3} />
-                            ) : (
-                              <X size={11} strokeWidth={2.5} />
-                            )}
-                          </span>
-                          <span>{item.label}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="plan-cta-sub">{plan.ctaNote}</div>
+                  <div className="plan-price-block">
+                    <div className="plan-price-row">
+                      <span className="plan-price-amount">{formatINR(currentPrice)}</span>
+                      <span className="plan-price-period">
+                        {plan.isFree ? '/ forever' : '/ month'}
+                      </span>
+                      {showStrike && (
+                        <span className="plan-price-strike">{formatINR(plan.monthlyPrice)}</span>
+                      )}
+                    </div>
+                    <span className="plan-quota-text">{plan.quotaValue}</span>
                   </div>
+
+                  <button
+                    type="button"
+                    className={`plan-cta-btn ${
+                      plan.featured
+                        ? 'is-featured'
+                        : plan.isFree
+                          ? 'is-outline'
+                          : 'is-solid'
+                    }`}
+                    onClick={() => handlePlanSelect(plan)}
+                  >
+                    <span>{plan.ctaLabel}</span>
+                    <ArrowUpRight size={15} />
+                  </button>
+
+                  <div className="plan-divider" />
+
+                  <ul className="plan-features-list">
+                    {plan.perks.map((perk, idx) => (
+                      <li
+                        key={perk}
+                        className={`plan-feature-item ${
+                          idx === 0 && !plan.isFree ? 'is-lead' : ''
+                        }`}
+                      >
+                        <Check size={15} strokeWidth={2.2} className="plan-feature-icon" aria-hidden="true" />
+                        <span>{perk}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="plan-cta-sub">{plan.ctaNote}</p>
                 </article>
               );
             })}

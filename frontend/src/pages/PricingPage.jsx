@@ -4,10 +4,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion as Motion } from 'motion/react';
 import {
-  Sparkles,
-  Rocket,
-  ShieldCheck,
-  Building2,
   CheckCircle2,
   Minus,
   ArrowUpRight,
@@ -15,6 +11,7 @@ import {
   CalendarClock,
   Layers,
   Check,
+  X,
 } from 'lucide-react';
 import WebGLShaderCanvas from '../components/WebGLShaderCanvas';
 import { SplitFlipHeading } from '../components/SplitFlipText';
@@ -28,35 +25,37 @@ const PRICING_PLANS = [
   {
     id: 'starter',
     name: 'Starter',
+    dotTone: 'neutral',
     badge: 'Live Today',
-    badgeTone: 'live',
-    icon: Sparkles,
-    description: 'Open, instant SEO & Core Web Vitals checks for personal sites and prototypes.',
+    description: 'Open SEO & Core Web Vitals checks for personal sites.',
     monthlyPrice: 0,
     yearlyPrice: 0,
-    quotaLabel: 'Crawl depth',
     quotaValue: '10 pages / scan',
     ctaLabel: 'Start Free Audit',
     ctaNote: 'No sign-up or card required',
     isFree: true,
     perks: [
       'Live SEO metadata, links & heading checks',
-      'Headless Core Web Vitals (LCP, CLS, INP)',
-      'Performance & asset budget breakdown',
-      'One-click PDF & JSON export',
-      'Direct SMTP email report delivery',
+      'Core Web Vitals (LCP, FCP, CLS, TBT)',
+      'One-click PDF, JSON & Email export',
+    ],
+    checklist: [
+      { label: 'SEO, Meta & Crawlability Audits', included: true },
+      { label: 'Core Web Vitals (LCP, FCP, CLS, TBT)', included: true },
+      { label: 'PDF, JSON & Email Reports', included: true },
+      { label: 'Security Headers & TLS Suite', included: false },
+      { label: 'WCAG Contrast & Accessibility', included: false },
+      { label: 'Scheduled Re-Scans & Team Seats', included: false },
     ],
   },
   {
     id: 'growth',
     name: 'Growth',
+    dotTone: 'teal',
     badge: 'Indie & Dev',
-    badgeTone: 'default',
-    icon: Rocket,
-    description: 'Built for freelancers & growing products shipping weekly releases.',
+    description: 'Built for freelancers & teams shipping weekly releases.',
     monthlyPrice: 799,
     yearlyPrice: 639,
-    quotaLabel: 'Crawl depth',
     quotaValue: '50 pages / scan',
     ctaLabel: 'Choose Growth',
     ctaNote: 'Major release tier · Preview checkout',
@@ -66,19 +65,24 @@ const PRICING_PLANS = [
       'TLS handshake & HTTP security header suite',
       'Core WCAG contrast & ARIA checks',
       '30-day saved audit history',
-      'Priority headless browser queue',
+    ],
+    checklist: [
+      { label: 'SEO, Meta & Crawlability Audits', included: true },
+      { label: 'Core Web Vitals (LCP, FCP, CLS, TBT)', included: true },
+      { label: 'PDF, JSON & Email Reports', included: true },
+      { label: 'Security Headers & TLS Suite', included: true },
+      { label: 'WCAG Contrast & Accessibility', included: true },
+      { label: 'Scheduled Re-Scans & Team Seats', included: false },
     ],
   },
   {
     id: 'pro-scale',
     name: 'Pro Scale',
-    badge: 'Most Popular',
-    badgeTone: 'popular',
-    icon: ShieldCheck,
-    description: 'Complete 4-pillar site governance, continuous monitoring & team workflows.',
+    dotTone: 'vibrant',
+    badge: 'Popular',
+    description: 'Complete 4-pillar site governance & monitoring.',
     monthlyPrice: 1999,
     yearlyPrice: 1599,
-    quotaLabel: 'Crawl depth',
     quotaValue: '250 pages / scan',
     ctaLabel: 'Unlock Pro Scale',
     ctaNote: 'Major release flagship · Preview checkout',
@@ -88,20 +92,25 @@ const PRICING_PLANS = [
       'Everything in Growth, plus:',
       'Full 4-pillar weighted scoring & fixes',
       'Scheduled daily & weekly re-scans',
-      'Clean white-label PDF client reports',
-      'Up to 5 team workspace seats',
+      'White-label PDF reports & 5 team seats',
+    ],
+    checklist: [
+      { label: 'SEO, Meta & Crawlability Audits', included: true },
+      { label: 'Core Web Vitals (LCP, FCP, CLS, TBT)', included: true },
+      { label: 'White-Label PDF, JSON & Email', included: true },
+      { label: 'Security Headers & TLS Suite', included: true },
+      { label: 'Full WCAG Contrast & A11y Suite', included: true },
+      { label: 'Daily Re-Scans & 5 Team Seats', included: true },
     ],
   },
   {
     id: 'enterprise',
     name: 'Enterprise',
+    dotTone: 'emerald',
     badge: 'Agencies',
-    badgeTone: 'default',
-    icon: Building2,
-    description: 'High-volume parallel auditing, CI/CD release gates & dedicated SLA.',
+    description: 'High-volume auditing, CI/CD gates & dedicated SLA.',
     monthlyPrice: 5999,
     yearlyPrice: 4799,
-    quotaLabel: 'Crawl depth',
     quotaValue: 'Unlimited routes',
     ctaLabel: 'Select Enterprise',
     ctaNote: 'Major release custom scale · Preview',
@@ -111,7 +120,14 @@ const PRICING_PLANS = [
       'Unlimited seats & role access control',
       'CI/CD webhook & regression diff gates',
       '12-month telemetry retention archive',
-      'Dedicated scan worker concurrency',
+    ],
+    checklist: [
+      { label: 'Unlimited Multi-Page Crawling', included: true },
+      { label: 'Core Web Vitals (LCP, FCP, CLS, TBT)', included: true },
+      { label: 'White-Label PDF & API Webhooks', included: true },
+      { label: 'Security Headers & TLS Suite', included: true },
+      { label: 'Full WCAG + Custom Rule Gates', included: true },
+      { label: 'Hourly Re-Scans & Unlimited Seats', included: true },
     ],
   },
 ];
@@ -380,7 +396,6 @@ export default function PricingPage() {
           {/* 4 Plan Cards */}
           <div className="pricing-cards-grid">
             {PRICING_PLANS.map((plan) => {
-              const Icon = plan.icon;
               const currentPrice =
                 billingCycle === 'yearly' ? plan.yearlyPrice : plan.monthlyPrice;
               const showStrike = !plan.isFree && billingCycle === 'yearly';
@@ -390,48 +405,31 @@ export default function PricingPage() {
                   key={plan.id}
                   className={`pricing-card pricing-card-anim ${plan.featured ? 'featured' : ''}`}
                 >
-                  <div className="plan-top-row">
-                    <div className="plan-icon-box" aria-hidden="true">
-                      <Icon size={18} />
+                  <div className="plan-top-shell">
+                    <div className="plan-showcase-well">
+                      {plan.featured && <div className="plan-pixel-shimmer" aria-hidden="true" />}
+
+                      <div className="plan-tier-header">
+                        <span className="plan-tier-label mono">
+                          <i className={`plan-tier-dot is-${plan.dotTone}`} aria-hidden="true" />
+                          {plan.name.toUpperCase()}
+                        </span>
+                        <span className="plan-depth-pill mono">{plan.quotaValue}</span>
+                      </div>
+
+                      <div className="plan-price-row">
+                        <span className="plan-price-amount">{formatINR(currentPrice)}</span>
+                        <span className="plan-price-period">
+                          {plan.isFree ? '/ forever' : '/ month'}
+                        </span>
+                        {showStrike && (
+                          <span className="plan-price-strike">{formatINR(plan.monthlyPrice)}</span>
+                        )}
+                      </div>
                     </div>
-                    <span className={`plan-badge ${plan.badgeTone}`}>{plan.badge}</span>
-                  </div>
 
-                  <h2 className="plan-name">{plan.name}</h2>
-                  <p className="plan-desc">{plan.description}</p>
+                    <p className="plan-desc">{plan.description}</p>
 
-                  <div className="plan-price-panel">
-                    <div className="plan-price-row">
-                      <span className="plan-price-amount">{formatINR(currentPrice)}</span>
-                      <span className="plan-price-period">
-                        {plan.isFree ? '/ forever' : '/ month'}
-                      </span>
-                      {showStrike && (
-                        <span className="plan-price-strike">{formatINR(plan.monthlyPrice)}</span>
-                      )}
-                    </div>
-                    <div className="plan-quota-line">
-                      <span>{plan.quotaLabel}</span>
-                      <span className="plan-quota-value">{plan.quotaValue}</span>
-                    </div>
-                  </div>
-
-                  <div className="plan-features-label">What&apos;s included</div>
-                  <ul className="plan-features-list">
-                    {plan.perks.map((perk, idx) => (
-                      <li
-                        key={perk}
-                        className={`plan-feature-item ${
-                          idx === 0 && !plan.isFree ? 'plan-feature-muted' : ''
-                        }`}
-                      >
-                        <CheckCircle2 size={15} className="plan-feature-check" />
-                        <span>{perk}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="plan-cta-wrap">
                     <button
                       type="button"
                       className={`btn plan-cta-btn ${
@@ -439,13 +437,35 @@ export default function PricingPage() {
                           ? 'btn-vibrant'
                           : plan.isFree
                             ? 'btn-secondary'
-                            : 'btn-primary'
+                            : 'plan-cta-outline'
                       }`}
                       onClick={() => handlePlanSelect(plan)}
                     >
-                      {plan.ctaLabel}
+                      <span>{plan.ctaLabel}</span>
                       <ArrowUpRight size={15} />
                     </button>
+                  </div>
+
+                  <div className="plan-checklist-zone">
+                    <ul className="plan-features-list">
+                      {plan.checklist.map((item) => (
+                        <li
+                          key={item.label}
+                          className={`plan-feature-item ${
+                            item.included ? 'is-included' : 'is-excluded'
+                          }`}
+                        >
+                          <span className="plan-feature-circle" aria-hidden="true">
+                            {item.included ? (
+                              <Check size={11} strokeWidth={3} />
+                            ) : (
+                              <X size={11} strokeWidth={2.5} />
+                            )}
+                          </span>
+                          <span>{item.label}</span>
+                        </li>
+                      ))}
+                    </ul>
                     <div className="plan-cta-sub">{plan.ctaNote}</div>
                   </div>
                 </article>

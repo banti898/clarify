@@ -13,7 +13,6 @@ import {
   Check,
   X,
 } from 'lucide-react';
-import WebGLShaderCanvas from '../components/WebGLShaderCanvas';
 import { SplitFlipHeading } from '../components/SplitFlipText';
 import PaymentGatewayModal from '../components/PaymentGatewayModal';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
@@ -290,19 +289,13 @@ export default function PricingPage() {
 
   return (
     <div className="pricing-page" ref={pageRef}>
-      {/* Animated GLSL Shader Gradient Band + 4 Plan Cards */}
+      {/* Clean Theme Pricing Header + 3 Plan Cards */}
       <section className="pricing-shader-stage">
-        <WebGLShaderCanvas variant="pricing" className="pricing-webgl-bg" />
-        <div className="pricing-shader-grid-overlay" aria-hidden="true" />
-
         <div className="container pricing-stage-inner">
           <header className="pricing-hero-header">
-            <SplitFlipHeading
-              as="h1"
-              className="pricing-title"
-              text="Plans built for"
-              accentText="crystal clarity."
-            />
+            <SplitFlipHeading as="h1" className="pricing-title" stagger={0.018}>
+              Plans built for crystal clarity.
+            </SplitFlipHeading>
 
             <p className="pricing-subtitle">
               Start auditing live websites at zero cost with open SEO &amp; Core Web Vitals checks,

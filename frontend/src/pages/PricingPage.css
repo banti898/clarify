@@ -3,43 +3,15 @@
   overflow-x: clip;
 }
 
-/* ══ GLSL Animated Gradient Stage (Hero + 4 Cards) ══ */
+/* ══ Pricing Header & Cards Stage ══ */
 .pricing-shader-stage {
   position: relative;
-  padding: 52px 0 88px;
+  padding: 44px 0 72px;
   border-bottom: 1px solid var(--border-subtle);
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.pricing-webgl-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.pricing-shader-grid-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background-image:
-    linear-gradient(to right, rgba(21, 29, 25, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(21, 29, 25, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 25%, transparent 95%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 25%, transparent 95%);
-  pointer-events: none;
-}
-
-.dark .pricing-shader-grid-overlay {
-  background-image:
-    linear-gradient(to right, rgba(231, 229, 228, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(231, 229, 228, 0.04) 1px, transparent 1px);
 }
 
 .pricing-stage-inner {
   position: relative;
-  z-index: 2;
 }
 
 /* Header */

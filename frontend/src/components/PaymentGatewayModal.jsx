@@ -2,17 +2,15 @@ import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { motion as Motion, AnimatePresence } from 'motion/react';
+import { useTheme } from 'next-themes';
 import {
-  Lock,
   X,
   Check,
   CheckCircle2,
   CreditCard,
   Smartphone,
   Building2,
-  ShieldCheck,
   ArrowRight,
-  User,
 } from 'lucide-react';
 import ClarifyLogo from './ClarifyLogo';
 import { useScrollLock } from '../hooks/useScrollLock';
@@ -59,14 +57,16 @@ export default function PaymentGatewayModal({
   const plan = selectedPlan || DEFAULT_PLAN;
   const [cycle, setCycle] = useState(initialCycle);
   const [method, setMethod] = useState('card');
-  const [cardHolder, setCardHolder] = useState('clarify Member');
-  const [cardNumber, setCardNumber] = useState('4242  ••••  ••••  4242');
-  const [expiry, setExpiry] = useState('12/28');
+  const [cardHolder, setCardHolder] = useState('Banti Kumar');
+  const [cardNumber, setCardNumber] = useState('4242 4242 4242 4242');
+  const [expiry, setExpiry] = useState('12 / 28');
   const [cvc, setCvc] = useState('842');
   const [upiId, setUpiId] = useState('founder@okicici');
   const [bankName, setBankName] = useState('HDFC Bank');
   const [unlockedMsg, setUnlockedMsg] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
+  const { resolvedTheme } = useTheme();
+  const logoTheme = resolvedTheme === 'dark' ? 'dark' : 'light';
 
   useEffect(() => {
     if (isOpen) {
@@ -117,38 +117,42 @@ export default function PaymentGatewayModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reducedMotion ? 0 : 0.18 }}
+          transition={{ duration: reducedMotion ? 0 : 0.16 }}
           onClick={onClose}
         >
           <Motion.div
             className="modal-card pay-checkout-shell"
             data-lenis-prevent
-            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 18, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
-            transition={{ duration: reducedMotion ? 0 : 0.22 }}
+            initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+            transition={{ duration: reducedMotion ? 0 : 0.2 }}
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
             aria-labelledby="pay-modal-title"
           >
-            {/* Left Branded Plan Summary */}
+            {/* Left Order Summary */}
             <aside className="pay-summary-panel">
               <div className="pay-summary-top">
-                <div className="pay-brand-row">
-                  <ClarifyLogo size={32} theme="dark" />
-                  <span className="pay-plan-pill mono">{plan.name.toUpperCase()}</span>
+                <ClarifyLogo size={30} theme={logoTheme} />
+
+                <div className="pay-summary-heading">
+                  <h3 id="pay-modal-title">clarify {plan.name}</h3>
+                  <p className="pay-summary-sub">
+                    Security headers, accessibility checks &amp; monitoring
+                  </p>
                 </div>
 
                 <div className="pay-price-block">
                   <div className="pay-price-row">
                     <span className="pay-price-amount">{formatINR(activePrice)}</span>
-                    <span className="pay-price-unit">/ month</span>
+                    <span className="pay-price-unit">per month</span>
                   </div>
                   <p className="pay-price-caption">
                     {cycle === 'yearly'
-                      ? 'Billed annually · 20% yearly savings applied'
-                      : 'Flexible monthly billing · Cancel anytime'}
+                      ? `Billed annually (${formatINR(activePrice * 12)}/yr · 20% off)`
+                      : 'Billed monthly · Cancel anytime'}
                   </p>
                 </div>
 
@@ -165,16 +169,16 @@ export default function PaymentGatewayModal({
                     className={`pay-cycle-btn ${cycle === 'yearly' ? 'is-active' : ''}`}
                     onClick={() => setCycle('yearly')}
                   >
-                    Yearly (-20%)
+                    Yearly · Save 20%
                   </button>
                 </div>
+
+                <div className="pay-summary-divider" />
 
                 <ul className="pay-perks-list">
                   {perks.map((perk) => (
                     <li key={perk} className="pay-perk-line">
-                      <span className="pay-perk-check" aria-hidden="true">
-                        <Check size={12} strokeWidth={3} />
-                      </span>
+                      <Check size={14} strokeWidth={2.3} className="pay-perk-icon" aria-hidden="true" />
                       <span>{perk}</span>
                     </li>
                   ))}
@@ -182,27 +186,19 @@ export default function PaymentGatewayModal({
               </div>
 
               <div className="pay-summary-footer">
-                <ShieldCheck size={15} className="pay-summary-shield" />
-                <span>
-                  UI preview checkout.{' '}
-                  <Link to="/pricing" onClick={onClose} className="pay-compare-link">
-                    Compare all plans
-                  </Link>
-                </span>
+                <Link to="/pricing" onClick={onClose} className="pay-compare-link">
+                  Compare all plans
+                  <ArrowRight size={13} />
+                </Link>
               </div>
             </aside>
 
-            {/* Right Modern Checkout Form */}
+            {/* Right Payment Form */}
             <div className="pay-checkout-panel">
               <div className="pay-checkout-head">
-                <div className="pay-checkout-title-wrap">
-                  <ClarifyLogo size={34} theme="light" showWordmark={false} />
-                  <div>
-                    <h3 id="pay-modal-title">Upgrade to clarify {plan.name}</h3>
-                    <p className="modal-subtitle">
-                      Unlock Security, Accessibility &amp; Monitoring
-                    </p>
-                  </div>
+                <div>
+                  <h4 className="pay-form-heading">Payment details</h4>
+                  <p className="pay-form-sub">Choose how you&apos;d like to preview checkout</p>
                 </div>
                 <button
                   type="button"
@@ -249,62 +245,52 @@ export default function PaymentGatewayModal({
                   <>
                     <div className="modal-field">
                       <label className="modal-label" htmlFor="pay-card-holder">
-                        Name on Card
+                        Cardholder name
                       </label>
-                      <div className="pay-input-wrap">
-                        <User size={15} className="pay-input-icon" aria-hidden="true" />
-                        <input
-                          id="pay-card-holder"
-                          className="modal-input pay-input-with-icon"
-                          value={cardHolder}
-                          onChange={(e) => setCardHolder(e.target.value)}
-                          placeholder="Full name"
-                        />
-                      </div>
+                      <input
+                        id="pay-card-holder"
+                        className="pay-input"
+                        value={cardHolder}
+                        onChange={(e) => setCardHolder(e.target.value)}
+                        placeholder="Full name on card"
+                      />
                     </div>
 
                     <div className="modal-field">
                       <label className="modal-label" htmlFor="pay-card-num">
-                        Card Number
+                        Card information
                       </label>
-                      <div className="pay-input-wrap">
-                        <CreditCard size={15} className="pay-input-icon" aria-hidden="true" />
-                        <input
-                          id="pay-card-num"
-                          className="modal-input pay-input-with-icon pay-input-with-badge mono"
-                          value={cardNumber}
-                          onChange={(e) => setCardNumber(e.target.value)}
-                        />
-                        <span className="pay-card-brand mono" aria-hidden="true">
-                          VISA
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="pay-two-col">
-                      <div className="modal-field">
-                        <label className="modal-label" htmlFor="pay-exp">
-                          Expiry Date
-                        </label>
-                        <input
-                          id="pay-exp"
-                          className="modal-input mono"
-                          value={expiry}
-                          onChange={(e) => setExpiry(e.target.value)}
-                          placeholder="MM/YY"
-                        />
-                      </div>
-                      <div className="modal-field">
-                        <label className="modal-label" htmlFor="pay-cvc">
-                          Security Code (CVC)
-                        </label>
-                        <input
-                          id="pay-cvc"
-                          className="modal-input mono"
-                          value={cvc}
-                          onChange={(e) => setCvc(e.target.value)}
-                          placeholder="123"
-                        />
+                      <div className="pay-card-group">
+                        <div className="pay-card-num-row">
+                          <input
+                            id="pay-card-num"
+                            className="pay-grouped-input mono"
+                            value={cardNumber}
+                            onChange={(e) => setCardNumber(e.target.value)}
+                            placeholder="1234 1234 1234 1234"
+                          />
+                          <span className="pay-card-brands mono" aria-hidden="true">
+                            VISA · RuPay
+                          </span>
+                        </div>
+                        <div className="pay-card-split-row">
+                          <input
+                            id="pay-exp"
+                            aria-label="Expiry date"
+                            className="pay-grouped-input mono"
+                            value={expiry}
+                            onChange={(e) => setExpiry(e.target.value)}
+                            placeholder="MM / YY"
+                          />
+                          <input
+                            id="pay-cvc"
+                            aria-label="Security code CVC"
+                            className="pay-grouped-input mono"
+                            value={cvc}
+                            onChange={(e) => setCvc(e.target.value)}
+                            placeholder="CVC"
+                          />
+                        </div>
                       </div>
                     </div>
                   </>
@@ -313,18 +299,15 @@ export default function PaymentGatewayModal({
                 {method === 'upi' && (
                   <div className="modal-field">
                     <label className="modal-label" htmlFor="pay-upi">
-                      UPI Virtual Payment Address
+                      UPI ID
                     </label>
-                    <div className="pay-input-wrap">
-                      <Smartphone size={15} className="pay-input-icon" aria-hidden="true" />
-                      <input
-                        id="pay-upi"
-                        className="modal-input pay-input-with-icon mono"
-                        value={upiId}
-                        onChange={(e) => setUpiId(e.target.value)}
-                        placeholder="yourname@okaxis"
-                      />
-                    </div>
+                    <input
+                      id="pay-upi"
+                      className="pay-input mono"
+                      value={upiId}
+                      onChange={(e) => setUpiId(e.target.value)}
+                      placeholder="yourname@okaxis"
+                    />
                     <div className="pay-upi-chips" role="group" aria-label="Quick UPI handles">
                       {UPI_APPS.map((app) => (
                         <button
@@ -345,11 +328,11 @@ export default function PaymentGatewayModal({
                 {method === 'bank' && (
                   <div className="modal-field">
                     <label className="modal-label" htmlFor="pay-bank">
-                      Select Your Bank
+                      Bank name
                     </label>
                     <select
                       id="pay-bank"
-                      className="modal-input"
+                      className="pay-input"
                       value={bankName}
                       onChange={(e) => setBankName(e.target.value)}
                     >
@@ -362,28 +345,21 @@ export default function PaymentGatewayModal({
                   </div>
                 )}
 
-                <div className="pay-preview-note">
-                  <Lock size={13} aria-hidden="true" />
-                  <span>
-                    Major Project billing preview — click below to unlock Pro features for this session.
-                  </span>
-                </div>
-
                 {unlockedMsg && (
                   <div className="modal-alert is-success" role="status">
                     <CheckCircle2 size={16} />
-                    <span>{plan.name} preview unlocked for this session!</span>
+                    <span>{plan.name} preview unlocked for this session.</span>
                   </div>
                 )}
 
-                <div className="pay-submit-row">
-                  <button type="button" className="btn btn-secondary" onClick={onClose}>
-                    Cancel
-                  </button>
-                  <button type="submit" className="btn btn-vibrant pay-submit-btn">
+                <div className="pay-submit-stack">
+                  <button type="submit" className="pay-submit-btn">
                     <span>Unlock {plan.name} · {formatINR(activePrice)}/mo</span>
                     <ArrowRight size={15} />
                   </button>
+                  <p className="pay-preview-caption">
+                    Session preview only — no real payment is processed in Minor Project mode.
+                  </p>
                 </div>
               </form>
             </div>

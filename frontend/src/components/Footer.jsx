@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion as Motion } from 'motion/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, ShieldCheck, Gauge, Search, Eye } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck, Gauge, Search, Eye, Heart } from 'lucide-react';
 import WebGLShaderCanvas from './WebGLShaderCanvas';
 import ClarifyLogo from './ClarifyLogo';
 import { SplitFlipHeading } from './SplitFlipText';
@@ -127,9 +127,11 @@ export default function Footer() {
           <p className="footer-copy">
             &copy; {new Date().getFullYear()} clarify — Website Intelligence &amp; Technical Auditing Platform.
           </p>
-          <span className="footer-tech-tag mono">
-            SEO &bull; Performance &bull; Security &bull; Accessibility
-          </span>
+          <p className="footer-credit">
+            <span>Developed &amp; Designed by</span>
+            <Heart size={14} className="footer-heart-icon" aria-hidden="true" />
+            <strong>Banti</strong>
+          </p>
         </div>
       </div>
     </footer>
